@@ -29,17 +29,30 @@
       .works { margin-top: 80px; }
       .gallery { grid-template-columns: 1fr; gap: 45px; }
     }
+  
+    html { scroll-behavior: smooth; }
+    header { gap: 20px; }
+    header a { color: inherit; text-decoration: none; }
+    nav { display: flex; flex-wrap: wrap; gap: 18px; font-size: 13px; }
+    nav a { margin: 0; }
+    main { padding: 0 4% 10vh; }
+    .hero { min-height: 74vh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .hero img { display: block; width: min(100%, 1000px); height: auto; }
+    .arrow { color: #111; text-decoration: none; font-size: 28px; padding: 12px; }
+    .works { margin-top: 24px; }
+    .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .intro { margin-top: 80px; font-size: 14px; }
+    @media(max-width:600px) { header { flex-direction: column; align-items: flex-start; } .hero { min-height: 60vh; } .gallery { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <header>
-    <h1>ametakashima</h1>
-    <nav><a href="https://www.instagram.com/ametakashima/" target="_blank" rel="noopener noreferrer">CONTACT</a></nav>
+    <h1><a href="#home">ametakashima</a></h1>
+    <nav><a href="#home">Home</a><a href="#works">Selected works</a><a href="https://www.instagram.com/ametakashima/" target="_blank" rel="noopener noreferrer">Contact / Instagram</a></nav>
   </header>
   <main>
-    <h2>Photographs portfolio.</h2>
-    <p class="intro">Independent photographer based in Osaka, Japan.</p>
-    <section class="works" aria-labelledby="selected-works-heading">
+    <section class="hero" id="home"><img src="logo.png" alt="ametakashima.com — pixel umbrella logo" width="3840" height="2160"><a class="arrow" href="#works" aria-label="Scroll to selected works">⌄</a></section>
+    <section id="works" class="works" aria-labelledby="selected-works-heading">
       <h3 id="selected-works-heading" class="section-heading">Selected works</h3>
       <div class="gallery">
         <figure>
@@ -68,6 +81,7 @@
         </figure>
       </div>
     </section>
+  <p class="intro">Independent photographer based in Osaka, Japan.</p>
   </main>
   <footer>© 2026 ametakashima</footer>
 </body>
